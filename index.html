@@ -53,26 +53,6 @@
   .stat .num{font-size:23px;line-height:1.1;font-weight:800}
   .stat .num.money{color:var(--accent-2)}
   .stat .lbl{margin-top:7px;color:var(--muted);font-size:12px}
-  .sources{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-    margin-bottom:18px;
-  }
-  .source-card{
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    display:grid;
-    grid-template-columns:96px minmax(0,1fr);
-    overflow:hidden;
-    box-shadow:var(--shadow);
-  }
-  .source-card img{width:96px;height:100%;min-height:104px;object-fit:cover;background:#e5e0d6}
-  .source-card .source-body{padding:12px 13px}
-  .source-title{font-weight:750;line-height:1.25}
-  .source-note{margin-top:6px;color:var(--muted);font-size:13px}
-  .source-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .pill{
     display:inline-flex;
     align-items:center;
@@ -99,7 +79,7 @@
     z-index:5;
     backdrop-filter:blur(8px);
   }
-  .control-row{display:grid;grid-template-columns:1fr 170px auto;gap:10px;align-items:center}
+  .control-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
   .field{
     min-height:40px;
     border:1px solid var(--line);
@@ -213,18 +193,6 @@
     .stat{padding:10px;box-shadow:none}
     .stat .num{font-size:21px}
     .stat .lbl{font-size:11.5px}
-    .sources{gap:8px;margin-bottom:12px}
-    .source-card{grid-template-columns:72px minmax(0,1fr);box-shadow:none}
-    .source-card img{width:72px;min-height:92px}
-    .source-card .source-body{padding:10px}
-    .source-title{font-size:14px}
-    .source-note{
-      font-size:12px;
-      display:-webkit-box;
-      -webkit-line-clamp:2;
-      -webkit-box-orient:vertical;
-      overflow:hidden;
-    }
     .controls{margin:0 -10px 14px;border-left:0;border-right:0;border-radius:0;padding:10px;top:0}
     .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
     .chips::-webkit-scrollbar{display:none}
@@ -253,12 +221,10 @@
   </header>
 
   <section class="stats" id="stats"></section>
-  <section class="sources" id="sources"></section>
 
   <section class="controls">
     <div class="control-row">
-      <input class="field" id="search" type="search" placeholder="搜索食物、备注、来源">
-      <select class="field" id="sourceFilter"></select>
+      <input class="field" id="search" type="search" placeholder="搜索食物、备注">
       <label class="check"><input id="readyOnly" type="checkbox"> 只看预制/直接加热</label>
     </div>
     <div class="chips" id="chips"></div>
@@ -270,14 +236,12 @@
 </div>
 
 <script>
-const state = { data:null, category:"all", source:"all", query:"", readyOnly:false };
+const state = { data:null, category:"all", query:"", readyOnly:false };
 
 const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 const listEl = document.getElementById("list");
 const statsEl = document.getElementById("stats");
 const chipsEl = document.getElementById("chips");
-const sourcesEl = document.getElementById("sources");
-const sourceFilterEl = document.getElementById("sourceFilter");
 const footerEl = document.getElementById("footer");
 
 function escapeHtml(value){
@@ -286,20 +250,15 @@ function escapeHtml(value){
   }[c]));
 }
 
-function sourceById(id){
-  return state.data.sources.find(s=>s.id===id) || {id,name:id || "未标注",note:"",image:""};
-}
-
 function itemTotal(items){ return items.reduce((sum,item)=>sum + Number(item.price || 0), 0); }
 function qtyTotal(items){ return items.reduce((sum,item)=>sum + Number(item.qty || 0), 0); }
 
 function itemMatches(item){
-  const sourceMatch = state.source === "all" || item.source === state.source;
   const categoryMatch = state.category === "all" || item.cat === state.category;
   const readyMatch = !state.readyOnly || item.ready || item.cat === "ready";
   const q = state.query.trim().toLowerCase();
-  const text = [item.name,item.spec,item.storage,item.source,(item.tags || []).join(" ")].join(" ").toLowerCase();
-  return sourceMatch && categoryMatch && readyMatch && (!q || text.includes(q));
+  const text = [item.name,item.spec,item.storage,(item.tags || []).join(" ")].join(" ").toLowerCase();
+  return categoryMatch && readyMatch && (!q || text.includes(q));
 }
 
 function filteredItems(){ return state.data.items.filter(itemMatches); }
@@ -321,35 +280,8 @@ function renderStats(){
   `).join("");
 }
 
-function renderSources(){
-  sourcesEl.innerHTML = state.data.sources.map(source=>{
-    const items = state.data.items.filter(i=>i.source === source.id);
-    if(!items.length) return "";
-    const img = source.image ? `<img src="${escapeHtml(source.image)}" alt="" loading="lazy">` : `<div></div>`;
-    return `
-      <article class="source-card">
-        ${img}
-        <div class="source-body">
-          <div class="source-title">${escapeHtml(source.name)}</div>
-          <div class="source-note">${escapeHtml(source.note || "")}</div>
-          <div class="source-meta">
-            <span class="pill green">${items.length} 种</span>
-            <span class="pill blue">${qtyTotal(items)} 件</span>
-            <span class="pill orange">${money.format(itemTotal(items))}</span>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
 function renderFilters(){
-  const sourceOptions = [{id:"all",name:"全部来源"}].concat(state.data.sources.filter(s=>state.data.items.some(i=>i.source===s.id)));
-  sourceFilterEl.innerHTML = sourceOptions.map(s =>
-    `<option value="${escapeHtml(s.id)}" ${s.id === state.source ? "selected" : ""}>${escapeHtml(s.name)}</option>`
-  ).join("");
-
-  const baseItems = state.data.items.filter(item => state.source === "all" || item.source === state.source);
+  const baseItems = state.data.items;
   const chips = [{key:"all",name:"全部",icon:"",count:qtyTotal(baseItems)}].concat(
     state.data.categories.map(cat => ({...cat, count: qtyTotal(baseItems.filter(i=>i.cat === cat.key))})).filter(cat=>cat.count > 0)
   );
@@ -373,7 +305,6 @@ function renderList(){
 
   listEl.innerHTML = categories.map(cat => {
     const cards = cat.items.map(item => {
-      const source = sourceById(item.source);
       const tags = (item.tags || []).map(tag => `<span class="pill ${tag.includes("划线") ? "red" : ""}">${escapeHtml(tag)}</span>`).join("");
       const storagePill = item.storage ? `<span class="pill green">${escapeHtml(item.storage)}</span>` : "";
       return `
@@ -388,7 +319,6 @@ function renderList(){
           <div class="item-meta">
             <span class="pill orange">×${escapeHtml(item.qty || 1)}</span>
             ${storagePill}
-            <span class="pill blue">${escapeHtml(source.name)}</span>
             ${tags}
             <span class="price">${money.format(Number(item.price || 0))}</span>
           </div>
@@ -417,11 +347,10 @@ function renderFooter(){
   footerEl.textContent = `Climbing Food 食物清单${when}`;
 }
 
-function renderAll(){ renderStats(); renderSources(); renderFilters(); renderList(); }
+function renderAll(){ renderStats(); renderFilters(); renderList(); }
 
 document.getElementById("search").addEventListener("input", e=>{ state.query = e.target.value; renderList(); });
 document.getElementById("readyOnly").addEventListener("change", e=>{ state.readyOnly = e.target.checked; renderList(); });
-sourceFilterEl.addEventListener("change", e=>{ state.source = e.target.value; renderAll(); });
 
 fetch("food-data.json", {cache:"no-store"})
   .then(res => { if(!res.ok) throw new Error("load failed"); return res.json(); })

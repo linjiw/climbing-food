@@ -11,16 +11,15 @@ Once GitHub Pages finishes building: **https://linjiw.github.io/climbing-food/**
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The static, read-only food list page (search + filter + summary stats) |
+| `index.html` | The static, read-only food list page (search + category filter + summary stats) |
 | `food-data.json` | The data the page reads — edit this to update the list |
-| `*.jpg` | Source receipt / cart photos shown on the source cards |
 
 ## How it works
 
 `index.html` fetches `food-data.json` at load time (a plain relative fetch, so it
-works on any static host) and renders categories, source cards, and summary stats.
-There is no backend — it's intentionally read-only and trimmed down to just
-showing the list.
+works on any static host) and renders the list grouped by category, plus summary
+stats. There is no backend — it's intentionally read-only and trimmed down to
+just showing an organized list.
 
 ## Updating the list
 
