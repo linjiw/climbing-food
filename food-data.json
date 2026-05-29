@@ -1,0 +1,707 @@
+{
+  "updatedAt": "2026-05-29T04:12:54.493956+00:00",
+  "sources": [
+    {
+      "id": "hotpot",
+      "name": "火锅采购清单",
+      "image": "WechatIMG706.jpg",
+      "note": "上一批购物车整理"
+    },
+    {
+      "id": "costco",
+      "name": "Costco Santa Clara 小票",
+      "image": "costco-receipt.jpg",
+      "note": "划线三项已归到预制/可直接加热"
+    },
+    {
+      "id": "amazon-2026-05-27",
+      "name": "Amazon Grocery 订单",
+      "image": "amazon-grocery-1.jpg",
+      "note": "Delivered May 27, 2026 · Order #111-0110535-3339470"
+    },
+    {
+      "id": "manual",
+      "name": "网页手动添加",
+      "image": "",
+      "note": "后续临时补充"
+    }
+  ],
+  "categories": [
+    {
+      "key": "ready",
+      "name": "预制菜 · 直接加热",
+      "icon": "🍱"
+    },
+    {
+      "key": "meat",
+      "name": "肉类",
+      "icon": "🥩"
+    },
+    {
+      "key": "seafood-ball",
+      "name": "丸子 · 海鲜",
+      "icon": "🦐"
+    },
+    {
+      "key": "vegetable",
+      "name": "蔬菜",
+      "icon": "🥬"
+    },
+    {
+      "key": "tofu",
+      "name": "豆制品 · 面筋",
+      "icon": "🧈"
+    },
+    {
+      "key": "staple",
+      "name": "主食 · 面包粉面",
+      "icon": "🍚"
+    },
+    {
+      "key": "base",
+      "name": "火锅底料 · 调料",
+      "icon": "🌶️"
+    },
+    {
+      "key": "drink",
+      "name": "饮料",
+      "icon": "🥤"
+    },
+    {
+      "key": "fruit",
+      "name": "水果",
+      "icon": "🍌"
+    },
+    {
+      "key": "dairy",
+      "name": "乳制品",
+      "icon": "🥛"
+    },
+    {
+      "key": "snack",
+      "name": "零食 · 甜点",
+      "icon": "🍪"
+    }
+  ],
+  "items": [
+    {
+      "id": "hotpot-pork-mince",
+      "source": "hotpot",
+      "cat": "meat",
+      "emoji": "🥩",
+      "name": "严选上等黑豚猪绞肉",
+      "spec": "冷冻 · 1 磅",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 6.19,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-beef-platter",
+      "source": "hotpot",
+      "cat": "meat",
+      "emoji": "🐂",
+      "name": "Baram 火锅牛肉拼盘（牛胸/牛腩/牛五花）",
+      "spec": "USDA Choice · 冷冻 · 1.5 磅",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 17.89,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-fatty-beef-box",
+      "source": "hotpot",
+      "cat": "meat",
+      "emoji": "🥩",
+      "name": "火锅肥牛卷（牛五花）超薄大盒",
+      "spec": "1.5 磅",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 14.89,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-ribeye-roll",
+      "source": "hotpot",
+      "cat": "meat",
+      "emoji": "🥩",
+      "name": "火锅牛肉卷（肋眼）",
+      "spec": "冷冻 · 1 磅",
+      "storage": "冷冻",
+      "qty": 2,
+      "price": 21.76,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-tripe",
+      "source": "hotpot",
+      "cat": "meat",
+      "emoji": "🍴",
+      "name": "King 切丝牛百叶",
+      "spec": "冷冻 · 1 磅",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 7.59,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-beef-balls",
+      "source": "hotpot",
+      "cat": "seafood-ball",
+      "emoji": "🍡",
+      "name": "味全 潮州牛筋丸",
+      "spec": "冷冻 · 8 盎司",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 5.49,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-shrimp-paste",
+      "source": "hotpot",
+      "cat": "seafood-ball",
+      "emoji": "🦐",
+      "name": "iCook 虾滑",
+      "spec": "冷冻 · 150g×2 · 共 300 克",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 6.88,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-cilantro",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🌿",
+      "name": "香菜",
+      "spec": "1 把",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 0.69,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-kelp-knots",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🥬",
+      "name": "东洛岛 小海带结",
+      "spec": "冷冻 · 204 克",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 2.99,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-sticky-corn",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🌽",
+      "name": "北纬47度 香糯鲜玉米",
+      "spec": "两根入 · 400 克",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 6.98,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-purple-corn",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🌽",
+      "name": "北纬47度 花糯鲜玉米",
+      "spec": "两根入 · 400 克",
+      "storage": "冷冻",
+      "qty": 2,
+      "price": 7.58,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-white-corn",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🌽",
+      "name": "北纬47度 白糯鲜玉米",
+      "spec": "两根入 · 400 克",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 3.99,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-lotus-root",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🪷",
+      "name": "与美 清水藕片（火锅伴侣）",
+      "spec": "400 克",
+      "storage": "常温",
+      "qty": 1,
+      "price": 2.99,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-gongcai",
+      "source": "hotpot",
+      "cat": "vegetable",
+      "emoji": "🥗",
+      "name": "小龙坎 贡菜干",
+      "spec": "50 克",
+      "storage": "常温",
+      "qty": 1,
+      "price": 2.49,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-frozen-tofu",
+      "source": "hotpot",
+      "cat": "tofu",
+      "emoji": "🧈",
+      "name": "盒马 黑豆冻豆腐",
+      "spec": "冷冻 · 240 克",
+      "storage": "冷冻",
+      "qty": 1,
+      "price": 2.99,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-wheat-gluten",
+      "source": "hotpot",
+      "cat": "tofu",
+      "emoji": "🫧",
+      "name": "张小宝 油面筋",
+      "spec": "50 克",
+      "storage": "常温",
+      "qty": 2,
+      "price": 3.98,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-rice",
+      "source": "hotpot",
+      "cat": "staple",
+      "emoji": "🍚",
+      "name": "Nishiki 锦米（最高级特选米）",
+      "spec": "5 磅",
+      "storage": "常温",
+      "qty": 1,
+      "price": 7.99,
+      "tags": [
+        "主食"
+      ]
+    },
+    {
+      "id": "hotpot-instant-noodle",
+      "source": "hotpot",
+      "cat": "staple",
+      "emoji": "🍜",
+      "name": "康师傅 红烧牛肉面（五连包）",
+      "spec": "18.65 盎司",
+      "storage": "常温",
+      "qty": 1,
+      "price": 3.99,
+      "tags": [
+        "主食"
+      ]
+    },
+    {
+      "id": "hotpot-wide-noodle",
+      "source": "hotpot",
+      "cat": "staple",
+      "emoji": "🍜",
+      "name": "与美 火锅宽粉",
+      "spec": "265 克",
+      "storage": "常温",
+      "qty": 1,
+      "price": 2.99,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-qiaotou-base",
+      "source": "hotpot",
+      "cat": "base",
+      "emoji": "🌶️",
+      "name": "桥头 地道重庆味老火锅底料",
+      "spec": "200 克",
+      "storage": "常温",
+      "qty": 1,
+      "price": 4.49,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-xiaofeiyang-base",
+      "source": "hotpot",
+      "cat": "base",
+      "emoji": "🍲",
+      "name": "小肥羊 猪肚鸡火锅底料",
+      "spec": "140 克",
+      "storage": "常温",
+      "qty": 1,
+      "price": 5.49,
+      "tags": [
+        "火锅"
+      ]
+    },
+    {
+      "id": "hotpot-liupo-chili",
+      "source": "hotpot",
+      "cat": "base",
+      "emoji": "🌶️",
+      "name": "六婆 特色干碟辣椒面",
+      "spec": "小包装",
+      "storage": "常温",
+      "qty": 2,
+      "price": 5.98,
+      "tags": [
+        "蘸料"
+      ]
+    },
+    {
+      "id": "hotpot-fermented-rice",
+      "source": "hotpot",
+      "cat": "base",
+      "emoji": "🍶",
+      "name": "米婆婆 酒酿",
+      "spec": "大瓶装 · 900 克",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 3.99,
+      "tags": [
+        "调料"
+      ]
+    },
+    {
+      "id": "hotpot-coconut-drink",
+      "source": "hotpot",
+      "cat": "drink",
+      "emoji": "🥥",
+      "name": "椰树牌 椰汁",
+      "spec": "245 毫升 × 6 包",
+      "storage": "常温",
+      "qty": 1,
+      "price": 7.49,
+      "tags": [
+        "饮料"
+      ]
+    },
+    {
+      "id": "hotpot-hojicha",
+      "source": "hotpot",
+      "cat": "drink",
+      "emoji": "🍵",
+      "name": "伊藤园 无糖焙茶",
+      "spec": "67.6 液盎司",
+      "storage": "常温",
+      "qty": 1,
+      "price": 6.99,
+      "tags": [
+        "饮料"
+      ]
+    },
+    {
+      "id": "costco-2ct-pastry",
+      "source": "costco",
+      "cat": "snack",
+      "emoji": "🥐",
+      "name": "2 CT Pastry / 2 件装糕点",
+      "spec": "Costco 小票：2OCT PASTRY",
+      "storage": "常温",
+      "qty": 1,
+      "price": 9.99,
+      "tags": [
+        "早餐",
+        "甜点"
+      ]
+    },
+    {
+      "id": "costco-biena-edamame",
+      "source": "costco",
+      "cat": "snack",
+      "emoji": "🫘",
+      "name": "Biena Edamame 零食",
+      "spec": "原价 $7.49，小票折扣 -$2.30，净价 $5.19",
+      "storage": "常温",
+      "qty": 1,
+      "price": 5.19,
+      "tags": [
+        "零食",
+        "折扣"
+      ]
+    },
+    {
+      "id": "costco-spin-salad",
+      "source": "costco",
+      "cat": "ready",
+      "emoji": "🥗",
+      "name": "Spinach Salad 大盒预制沙拉",
+      "spec": "小票划线：SPINSALADI",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 15.26,
+      "ready": true,
+      "tags": [
+        "划线重点",
+        "预制菜"
+      ]
+    },
+    {
+      "id": "costco-organic-bananas",
+      "source": "costco",
+      "cat": "fruit",
+      "emoji": "🍌",
+      "name": "Organic Bananas 有机香蕉",
+      "spec": "Costco 小票：ORG BANANAS",
+      "storage": "常温",
+      "qty": 1,
+      "price": 2.49,
+      "tags": [
+        "水果"
+      ]
+    },
+    {
+      "id": "costco-caramel-tres",
+      "source": "costco",
+      "cat": "snack",
+      "emoji": "🍰",
+      "name": "Caramel Tres Leches 甜点",
+      "spec": "Costco 小票：CARAMEL TRES",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 17.99,
+      "tags": [
+        "甜点"
+      ]
+    },
+    {
+      "id": "costco-unsalted-nuts",
+      "source": "costco",
+      "cat": "snack",
+      "emoji": "🥜",
+      "name": "Kirkland Unsalted Nuts 无盐坚果",
+      "spec": "Costco 小票：KS UNSLT NUT",
+      "storage": "常温",
+      "qty": 1,
+      "price": 16.59,
+      "tags": [
+        "坚果",
+        "零食"
+      ]
+    },
+    {
+      "id": "costco-chicken-alfredo",
+      "source": "costco",
+      "cat": "ready",
+      "emoji": "🍝",
+      "name": "Chicken Alfredo 意面",
+      "spec": "小票划线：可直接进烤箱",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 18.32,
+      "ready": true,
+      "tags": [
+        "划线重点",
+        "可进烤箱"
+      ]
+    },
+    {
+      "id": "costco-yukon-potato",
+      "source": "costco",
+      "cat": "ready",
+      "emoji": "🥔",
+      "name": "Yukon Potato 土豆泥",
+      "spec": "小票划线：土豆泥/可加热",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 10.11,
+      "ready": true,
+      "tags": [
+        "划线重点",
+        "可直接加热"
+      ]
+    },
+    {
+      "id": "costco-beef-ribeye",
+      "source": "costco",
+      "cat": "meat",
+      "emoji": "🥩",
+      "name": "Beef Ribeye 牛眼肉",
+      "spec": "Costco 小票：BEEF RIBEYE",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 61.17,
+      "tags": [
+        "肉类"
+      ]
+    },
+    {
+      "id": "costco-pita-bread",
+      "source": "costco",
+      "cat": "staple",
+      "emoji": "🫓",
+      "name": "Pita Bread 皮塔饼",
+      "spec": "Costco 小票：PITA BREAD",
+      "storage": "常温",
+      "qty": 1,
+      "price": 6.99,
+      "tags": [
+        "主食"
+      ]
+    },
+    {
+      "id": "costco-variety-danish",
+      "source": "costco",
+      "cat": "snack",
+      "emoji": "🥐",
+      "name": "Variety Danish 丹麦酥",
+      "spec": "Costco 小票：VTY DANISH",
+      "storage": "常温",
+      "qty": 1,
+      "price": 11.99,
+      "tags": [
+        "早餐",
+        "甜点"
+      ]
+    },
+    {
+      "id": "costco-sweet-salty",
+      "source": "costco",
+      "cat": "snack",
+      "emoji": "🍫",
+      "name": "Sweet & Salty 零食组合",
+      "spec": "原价 $14.99，小票折扣 -$3.50，净价 $11.49",
+      "storage": "常温",
+      "qty": 1,
+      "price": 11.49,
+      "tags": [
+        "零食",
+        "折扣"
+      ]
+    },
+    {
+      "id": "amazon-organic-fuji-apples",
+      "source": "amazon-2026-05-27",
+      "cat": "fruit",
+      "emoji": "🍎",
+      "name": "Amazon Grocery Organic Fuji Apples",
+      "spec": "截图显示 $4.21",
+      "storage": "常温",
+      "qty": 1,
+      "price": 4.21,
+      "tags": [
+        "Amazon Grocery",
+        "水果"
+      ]
+    },
+    {
+      "id": "amazon-beef-chuck-flank",
+      "source": "amazon-2026-05-27",
+      "cat": "meat",
+      "emoji": "🥩",
+      "name": "Amazon Grocery Beef Chuck Flank 牛肉",
+      "spec": "截图显示数量 3 · Total weight 1.92 lbs · $7.72/lb，金额按 1.92×7.72≈$14.82 计",
+      "storage": "冷藏",
+      "qty": 3,
+      "price": 14.82,
+      "tags": [
+        "Amazon Grocery",
+        "称重估算"
+      ]
+    },
+    {
+      "id": "amazon-granny-smith-apples",
+      "source": "amazon-2026-05-27",
+      "cat": "fruit",
+      "emoji": "🍏",
+      "name": "Amazon Grocery Granny Smith Apples",
+      "spec": "截图显示 $4.13",
+      "storage": "常温",
+      "qty": 1,
+      "price": 4.13,
+      "tags": [
+        "Amazon Grocery",
+        "水果"
+      ]
+    },
+    {
+      "id": "amazon-365-greek-yogurt",
+      "source": "amazon-2026-05-27",
+      "cat": "dairy",
+      "emoji": "🥛",
+      "name": "365 by Whole Foods Market Greek Yogurt",
+      "spec": "截图显示 $4.99 · 原味希腊酸奶",
+      "storage": "冷藏",
+      "qty": 1,
+      "price": 4.99,
+      "tags": [
+        "Amazon Grocery",
+        "乳制品"
+      ]
+    },
+    {
+      "id": "amazon-organic-strawberries",
+      "source": "amazon-2026-05-27",
+      "cat": "fruit",
+      "emoji": "🍓",
+      "name": "Organic Strawberries, 1 Lb",
+      "spec": "截图显示数量 2 · $3.17/盒，金额按 $6.34 计",
+      "storage": "冷藏",
+      "qty": 2,
+      "price": 6.34,
+      "tags": [
+        "Amazon Grocery",
+        "水果"
+      ]
+    },
+    {
+      "id": "amazon-organic-gala-apples",
+      "source": "amazon-2026-05-27",
+      "cat": "fruit",
+      "emoji": "🍎",
+      "name": "Amazon Grocery Organic Gala Apples",
+      "spec": "截图显示 $5.48",
+      "storage": "常温",
+      "qty": 1,
+      "price": 5.48,
+      "tags": [
+        "Amazon Grocery",
+        "水果"
+      ]
+    }
+  ]
+}

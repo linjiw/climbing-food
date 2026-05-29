@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Climbing Food 食物总清单</title>
+<meta name="description" content="火锅采购 + Costco 小票 + Amazon Grocery 食物清单">
+<style>
+  :root{
+    --bg:#f5f4ef;
+    --paper:#ffffff;
+    --ink:#202321;
+    --muted:#6f756e;
+    --line:#dedbd2;
+    --accent:#2d6a4f;
+    --accent-2:#c65f20;
+    --soft-green:#e8f3ed;
+    --soft-orange:#f8ece2;
+    --soft-blue:#e8f0f7;
+    --soft-red:#f6e8e8;
+    --shadow:0 1px 2px rgba(20,24,21,.06),0 12px 30px rgba(20,24,21,.08);
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  input,select{font:inherit}
+  .app{max-width:780px;margin:0 auto;padding:24px 18px 56px}
+  .topbar{border-bottom:1px solid var(--line);padding-bottom:18px}
+  .eyebrow{margin:0 0 6px;color:var(--accent);font-size:13px;font-weight:700}
+  h1{margin:0;font-size:30px;line-height:1.15}
+  .subtitle{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+    margin:18px 0;
+  }
+  .stat{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px;
+    box-shadow:var(--shadow);
+  }
+  .stat .num{font-size:23px;line-height:1.1;font-weight:800}
+  .stat .num.money{color:var(--accent-2)}
+  .stat .lbl{margin-top:7px;color:var(--muted);font-size:12px}
+  .sources{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .source-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    display:grid;
+    grid-template-columns:96px minmax(0,1fr);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .source-card img{width:96px;height:100%;min-height:104px;object-fit:cover;background:#e5e0d6}
+  .source-card .source-body{padding:12px 13px}
+  .source-title{font-weight:750;line-height:1.25}
+  .source-note{margin-top:6px;color:var(--muted);font-size:13px}
+  .source-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    min-height:24px;
+    border-radius:999px;
+    padding:3px 9px;
+    background:#f0eee8;
+    color:#4d504b;
+    font-size:12px;
+    font-weight:650;
+  }
+  .pill.green{background:var(--soft-green);color:#20543d}
+  .pill.orange{background:var(--soft-orange);color:#7b3a13}
+  .pill.blue{background:var(--soft-blue);color:#204b73}
+  .pill.red{background:var(--soft-red);color:#8b2d2d}
+  .controls{
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px;
+    margin-bottom:16px;
+    position:sticky;
+    top:8px;
+    z-index:5;
+    backdrop-filter:blur(8px);
+  }
+  .control-row{display:grid;grid-template-columns:1fr 170px auto;gap:10px;align-items:center}
+  .field{
+    min-height:40px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:8px 10px;
+    width:100%;
+    color:var(--ink);
+  }
+  .check{
+    min-height:40px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:8px 10px;
+    white-space:nowrap;
+    color:#394039;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:999px;
+    padding:7px 11px;
+    font-size:13px;
+    min-height:34px;
+    cursor:pointer;
+  }
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .count{opacity:.72;margin-left:4px}
+  .cat{margin-bottom:24px}
+  .cat-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .cat-icon{
+    width:34px;
+    height:34px;
+    border-radius:var(--radius);
+    background:var(--soft-green);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+  }
+  .cat h2{font-size:17px;margin:0}
+  .cat-count{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .item{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:4px solid transparent;
+    border-radius:var(--radius);
+    padding:13px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    box-shadow:var(--shadow);
+  }
+  .item.ready{border-left-color:var(--accent-2)}
+  .item-top{display:flex;gap:10px;align-items:flex-start}
+  .item-emoji{
+    width:38px;
+    height:38px;
+    border-radius:var(--radius);
+    background:#f0eee8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+    font-size:20px;
+  }
+  .item-main{min-width:0;flex:1}
+  .item-name{font-size:15px;font-weight:750;line-height:1.3;word-break:break-word}
+  .item-spec{margin-top:4px;color:var(--muted);font-size:12.5px;word-break:break-word}
+  .item-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;align-items:center}
+  .price{margin-left:auto;font-weight:800;color:#29302b}
+  .empty{
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    background:rgba(255,255,255,.6);
+    padding:28px;
+    color:var(--muted);
+    text-align:center;
+  }
+  footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+  @media (max-width:640px){
+    body{background:#fff}
+    .app{max-width:100%;padding:0 10px 56px}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      margin:0 -10px 12px;
+      padding:14px 10px 12px;
+      background:rgba(245,244,239,.96);
+      backdrop-filter:blur(10px);
+      box-shadow:0 1px 0 rgba(222,219,210,.8);
+    }
+    h1{font-size:23px}
+    .subtitle{font-size:13px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+    .stat{padding:10px;box-shadow:none}
+    .stat .num{font-size:21px}
+    .stat .lbl{font-size:11.5px}
+    .sources{gap:8px;margin-bottom:12px}
+    .source-card{grid-template-columns:72px minmax(0,1fr);box-shadow:none}
+    .source-card img{width:72px;min-height:92px}
+    .source-card .source-body{padding:10px}
+    .source-title{font-size:14px}
+    .source-note{
+      font-size:12px;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .controls{margin:0 -10px 14px;border-left:0;border-right:0;border-radius:0;padding:10px;top:0}
+    .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto;min-height:38px;padding:8px 12px}
+    .grid{grid-template-columns:1fr;gap:8px}
+    .control-row{grid-template-columns:1fr}
+    .field,.check{min-height:44px}
+    .cat{margin-bottom:20px}
+    .cat-icon{width:30px;height:30px}
+    .cat-count{font-size:12px}
+    .item{padding:11px;gap:8px;box-shadow:none}
+    .item-emoji{width:34px;height:34px;font-size:18px}
+    .item-name{font-size:14.5px}
+    .item-spec{font-size:12px}
+    .pill{min-height:22px;padding:2px 7px;font-size:11px}
+    .price{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <p class="eyebrow">Climbing Food</p>
+    <h1>食物总清单</h1>
+    <p class="subtitle">火锅采购 + Costco 小票 + Amazon Grocery</p>
+  </header>
+
+  <section class="stats" id="stats"></section>
+  <section class="sources" id="sources"></section>
+
+  <section class="controls">
+    <div class="control-row">
+      <input class="field" id="search" type="search" placeholder="搜索食物、备注、来源">
+      <select class="field" id="sourceFilter"></select>
+      <label class="check"><input id="readyOnly" type="checkbox"> 只看预制/直接加热</label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <main id="list"></main>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const state = { data:null, category:"all", source:"all", query:"", readyOnly:false };
+
+const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const listEl = document.getElementById("list");
+const statsEl = document.getElementById("stats");
+const chipsEl = document.getElementById("chips");
+const sourcesEl = document.getElementById("sources");
+const sourceFilterEl = document.getElementById("sourceFilter");
+const footerEl = document.getElementById("footer");
+
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function sourceById(id){
+  return state.data.sources.find(s=>s.id===id) || {id,name:id || "未标注",note:"",image:""};
+}
+
+function itemTotal(items){ return items.reduce((sum,item)=>sum + Number(item.price || 0), 0); }
+function qtyTotal(items){ return items.reduce((sum,item)=>sum + Number(item.qty || 0), 0); }
+
+function itemMatches(item){
+  const sourceMatch = state.source === "all" || item.source === state.source;
+  const categoryMatch = state.category === "all" || item.cat === state.category;
+  const readyMatch = !state.readyOnly || item.ready || item.cat === "ready";
+  const q = state.query.trim().toLowerCase();
+  const text = [item.name,item.spec,item.storage,item.source,(item.tags || []).join(" ")].join(" ").toLowerCase();
+  return sourceMatch && categoryMatch && readyMatch && (!q || text.includes(q));
+}
+
+function filteredItems(){ return state.data.items.filter(itemMatches); }
+
+function renderStats(){
+  const items = state.data.items;
+  const readyItems = items.filter(i=>i.ready || i.cat === "ready");
+  const stats = [
+    ["食材种类", items.length],
+    ["总件数", qtyTotal(items)],
+    ["合计金额", money.format(itemTotal(items)), "money"],
+    ["预制/直接加热", `${readyItems.length} 种`]
+  ];
+  statsEl.innerHTML = stats.map(([label,value,cls]) => `
+    <div class="stat">
+      <div class="num ${cls || ""}">${escapeHtml(value)}</div>
+      <div class="lbl">${escapeHtml(label)}</div>
+    </div>
+  `).join("");
+}
+
+function renderSources(){
+  sourcesEl.innerHTML = state.data.sources.map(source=>{
+    const items = state.data.items.filter(i=>i.source === source.id);
+    if(!items.length) return "";
+    const img = source.image ? `<img src="${escapeHtml(source.image)}" alt="" loading="lazy">` : `<div></div>`;
+    return `
+      <article class="source-card">
+        ${img}
+        <div class="source-body">
+          <div class="source-title">${escapeHtml(source.name)}</div>
+          <div class="source-note">${escapeHtml(source.note || "")}</div>
+          <div class="source-meta">
+            <span class="pill green">${items.length} 种</span>
+            <span class="pill blue">${qtyTotal(items)} 件</span>
+            <span class="pill orange">${money.format(itemTotal(items))}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderFilters(){
+  const sourceOptions = [{id:"all",name:"全部来源"}].concat(state.data.sources.filter(s=>state.data.items.some(i=>i.source===s.id)));
+  sourceFilterEl.innerHTML = sourceOptions.map(s =>
+    `<option value="${escapeHtml(s.id)}" ${s.id === state.source ? "selected" : ""}>${escapeHtml(s.name)}</option>`
+  ).join("");
+
+  const baseItems = state.data.items.filter(item => state.source === "all" || item.source === state.source);
+  const chips = [{key:"all",name:"全部",icon:"",count:qtyTotal(baseItems)}].concat(
+    state.data.categories.map(cat => ({...cat, count: qtyTotal(baseItems.filter(i=>i.cat === cat.key))})).filter(cat=>cat.count > 0)
+  );
+  chipsEl.innerHTML = chips.map(cat => `
+    <button class="chip ${cat.key === state.category ? "active" : ""}" type="button" data-cat="${escapeHtml(cat.key)}">
+      ${cat.icon ? `<span>${escapeHtml(cat.icon)}</span>` : ""}${escapeHtml(cat.name)}
+      <span class="count">${cat.count}</span>
+    </button>
+  `).join("");
+  chipsEl.querySelectorAll(".chip").forEach(btn=>{
+    btn.addEventListener("click", ()=>{ state.category = btn.dataset.cat; renderAll(); });
+  });
+}
+
+function renderList(){
+  const items = filteredItems();
+  if(!items.length){ listEl.innerHTML = `<div class="empty">没有匹配的食物</div>`; return; }
+  const categories = state.data.categories
+    .map(cat => ({...cat, items:items.filter(i=>i.cat === cat.key)}))
+    .filter(cat => cat.items.length);
+
+  listEl.innerHTML = categories.map(cat => {
+    const cards = cat.items.map(item => {
+      const source = sourceById(item.source);
+      const tags = (item.tags || []).map(tag => `<span class="pill ${tag.includes("划线") ? "red" : ""}">${escapeHtml(tag)}</span>`).join("");
+      const storagePill = item.storage ? `<span class="pill green">${escapeHtml(item.storage)}</span>` : "";
+      return `
+        <article class="item ${item.ready || item.cat === "ready" ? "ready" : ""}">
+          <div class="item-top">
+            <div class="item-emoji">${escapeHtml(item.emoji || cat.icon)}</div>
+            <div class="item-main">
+              <div class="item-name">${escapeHtml(item.name)}</div>
+              <div class="item-spec">${escapeHtml(item.spec || "")}</div>
+            </div>
+          </div>
+          <div class="item-meta">
+            <span class="pill orange">×${escapeHtml(item.qty || 1)}</span>
+            ${storagePill}
+            <span class="pill blue">${escapeHtml(source.name)}</span>
+            ${tags}
+            <span class="price">${money.format(Number(item.price || 0))}</span>
+          </div>
+        </article>
+      `;
+    }).join("");
+    return `
+      <section class="cat">
+        <div class="cat-head">
+          <div class="cat-icon">${escapeHtml(cat.icon)}</div>
+          <h2>${escapeHtml(cat.name)}</h2>
+          <div class="cat-count">${cat.items.length} 种 · ${qtyTotal(cat.items)} 件 · ${money.format(itemTotal(cat.items))}</div>
+        </div>
+        <div class="grid">${cards}</div>
+      </section>
+    `;
+  }).join("");
+}
+
+function renderFooter(){
+  let when = "";
+  if(state.data.updatedAt){
+    const d = new Date(state.data.updatedAt);
+    if(!isNaN(d)) when = ` · 更新于 ${d.toLocaleDateString("zh-CN")}`;
+  }
+  footerEl.textContent = `Climbing Food 食物清单${when}`;
+}
+
+function renderAll(){ renderStats(); renderSources(); renderFilters(); renderList(); }
+
+document.getElementById("search").addEventListener("input", e=>{ state.query = e.target.value; renderList(); });
+document.getElementById("readyOnly").addEventListener("change", e=>{ state.readyOnly = e.target.checked; renderList(); });
+sourceFilterEl.addEventListener("change", e=>{ state.source = e.target.value; renderAll(); });
+
+fetch("food-data.json", {cache:"no-store"})
+  .then(res => { if(!res.ok) throw new Error("load failed"); return res.json(); })
+  .then(data => { state.data = data; renderAll(); renderFooter(); })
+  .catch(()=>{ listEl.innerHTML = `<div class="empty">数据加载失败，请稍后重试</div>`; });
+</script>
+</body>
+</html>
